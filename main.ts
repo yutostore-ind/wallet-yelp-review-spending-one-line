@@ -22,6 +22,13 @@ function validateEntry(entry: string): void {
       throw new Error(`entry is missing required detail: ${needle}`);
     }
   }
+  // Second guard: tired wallet first-person voice and Yelp verdict closing.
+  if (!entry.includes("I funded") || !entry.endsWith("Would not recommend.")) {
+    throw new Error("entry must keep the wallet's first-person voice and Yelp verdict");
+  }
+  if (entry !== entry.trim() || entry.includes("  ")) {
+    throw new Error("entry must have no leading/trailing or double spaces");
+  }
 }
 
 function main(): void {
